@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hausaufsicht - Professionelle Hausverwaltung mit Herz</title>
+    
+    <!-- Google Fonts: Montserrat & Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Brand Style Guide & CSS Variables --- */
+        :root {
+            --primary-blue: #1E3A5F;
+            --secondary-blue: #3A6EA5;
+            --accent-gold: #D4AF37;
+            --neutral-gray: #F5F7FA;
+            --text-dark: #333333;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* --- Global & Reset Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; text-align: center; margin-bottom: 40px; }
+        h3 { font-size: 1.4rem; }
+        p { margin-bottom: 15px; }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        section:nth-of-type(even) {
+            background-color: var(--neutral-gray);
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background-color: #fff;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .logo-slogan {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #666;
+            line-height: 1;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-family: var(--font-heading);
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        /* --- Hero Section --- */
+        #hero {
+            padding: 150px 0 100px 0;
+            text-align: center;
+            background: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.2)), url('https://t4.ftcdn.net/jpg/02/09/12/47/360_F_209124760_sEIPfgAurKyrJMIUmdg2cLyiDdxZ8dBr.jpg') no-repeat center center/cover;
+            color: #fff;
+        }
+        
+        #hero h1, #hero p {
+            color: #fff;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- Services Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: 40px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px auto;
+            background-color: var(--neutral-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- About Section --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 5px solid var(--neutral-gray);
+        }
+        
+        /* --- Testimonials Section --- */
+        .testimonial {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-gold);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial cite {
+            font-weight: 600;
+            color: var(--secondary-blue);
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: var(--font-body);
+        }
+        
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: var(--primary-blue);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .contact-form button:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 20px;
+        }
+        
+        .contact-details p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .contact-details p strong {
+            margin-right: 10px;
+            min-width: 80px;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--primary-blue);
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .main-nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease;
+            }
+
+            .main-nav.nav-open {
+                max-height: 300px;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =================== HEADER =================== -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <!-- Simple SVG Logo Placeholder -->
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L10 40 L10 80 L30 80 L30 55 L70 55 L70 80 L90 80 L90 40 Z" fill="var(--primary-blue)" stroke="none"/>
+                    <path d="M5 85 Q50 70 95 85" fill="none" stroke="var(--primary-blue)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <span class="logo-text">Hausaufsicht</span>
+                    <span class="logo-slogan">Ihr Haus in unseren Händen!</span>
+                </div>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#hero">Start</a></li>
+                    <li><a href="#services">Leistungen</a></li>
+                    <li><a href="#about">Über Uns</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================== HERO SECTION =================== -->
+        <section id="hero">
+            <div class="container">
+                <h1>Professionelle Hausverwaltung mit Herz</h1>
+                <p>Wir kümmern uns um Ihr Eigentum, als wäre es unser eigenes. Vertrauen Sie auf Erfahrung, Zuverlässigkeit und einen partnerschaftlichen Umgang.</p>
+                <a href="#contact" class="cta-button">Kostenlose Beratung anfordern</a>
+            </div>
+        </section>
+
+        <!-- =================== SERVICES SECTION =================== -->
+        <section id="services">
+            <div class="container">
+                <h2>Unsere Leistungen</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--accent-gold)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h3>Verwaltung</h3>
+                        <p>Umfassende Verwaltung Ihrer Immobilie, von der Mietersuche bis zur Abrechnung der Nebenkosten. Alles aus einer Hand.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--accent-gold)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        </div>
+                        <h3>Instandhaltung</h3>
+                        <p>Regelmäßige Wartung und schnelle Reparaturen sorgen dafür, dass der Wert Ihrer Immobilie erhalten bleibt.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--accent-gold)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <h3>Beratung</h3>
+                        <p>Wir beraten Sie zu allen Fragen rund um Ihre Immobilie – von Modernisierungen bis zu steuerlichen Aspekten.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== ABOUT SECTION =================== -->
+        <section id="about">
+            <div class="container">
+                <h2>Über Uns</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto;">Hausaufsicht ist ein Familienunternehmen mit über 15 Jahren Erfahrung in der Property-Management-Branche. Unser Team besteht aus engagierten Fachleuten, die Leidenschaft für Immobilien und ein tiefes Verständnis für die Bedürfnisse von Eigentümern haben.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://media.istockphoto.com/id/1413766112/photo/successful-mature-businessman-looking-at-camera-with-confidence.jpg?s=612x612&w=0&k=20&c=NJSugBzNuZqb7DJ8ZgLfYKb3qPr2EJMvKZ21Sj5Sfq4=" alt="Team Member 1">
+                        <h3>Max Mustermann</h3>
+                        <p>Geschäftsführer</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://img.freepik.com/free-photo/medium-shot-man-working-as-real-estate-agent_23-2151064973.jpg?semt=ais_incoming&w=740&q=80" alt="Team Member 2">
+                        <h3>Erika Musterfrau</h3>
+                        <p>Leitung Verwaltung</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm5yQU0d-ZzTWRLoA6BgQF7-3SeDtcRqXx2PV3QXNJTrXB0pncXoCPcVAz6goqjKrBmAc&usqp=CAU" alt="Team Member 3">
+                        <h3>Jonas Schmidt</h3>
+                        <p>Technischer Leiter</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== TESTIMONIALS SECTION =================== -->
+        <section id="testimonials">
+            <div class="container">
+                <h2>Was unsere Kunden sagen</h2>
+                <div class="testimonial">
+                    <p>"Die Zusammenarbeit mit Hausaufsicht ist absolut professionell und reibungslos. Ich kann mir meine Vermietung in Berlin nicht mehr ohne sie vorstellen. Sehr empfehlenswert!"</p>
+                    <cite>- Dr. Anna Weber, Eigentümerin</cite>
+                </div>
+                <div class="testimonial">
+                    <p>"Seitdem Hausaufsicht meine Objekte verwaltet, habe ich endlich meine Ruhe. Alle Aufgaben werden zu meiner vollen Zufriedenheit erledigt."</p>
+                    <cite>- Klaus Meier, Privatvermieter</cite>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== CONTACT SECTION =================== -->
+        <section id="contact">
+            <div class="container">
+                <h2>Kontaktieren Sie Uns</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-form">
+                        <form action="#" method="POST">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-Mail</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Nachricht</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit">Nachricht senden</button>
+                        </form>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Hausaufsicht GmbH</h3>
+                        <p><strong>Musterstraße 123</strong><br>12345 Berlin</p>
+                        <p><strong>Tel:</strong> +49 (0) 30 12345678</p>
+                        <p><strong>E-Mail:</strong> info@hausaufsicht.de</p>
+                        <p><strong>Öffnungszeiten:</strong><br>Mo-Fr: 9:00 - 17:00 Uhr</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Hausaufsicht GmbH. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <!-- =================== JAVASCRIPT =================== -->
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('nav-open');
+        });
+
+        // Close mobile menu when a link is clicked
+        const navLinks = document.querySelectorAll('.main-nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mainNav.classList.contains('nav-open')) {
+                    mainNav.classList.remove('nav-open');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
